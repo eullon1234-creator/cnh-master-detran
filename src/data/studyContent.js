@@ -1,0 +1,401 @@
+export const CATEGORIES = [
+  {
+    id: 'legislacao',
+    name: 'Legislação de Trânsito',
+    shortName: 'Legislação',
+    weight: '35% a 40% da prova (10–12 questões)',
+    priority: 'ALTA',
+    color: 'blue',
+    description: 'Regras de circulação, infrações, pontos na CNH, validade, velocidades e deveres do condutor.',
+  },
+  {
+    id: 'direcao',
+    name: 'Direção Defensiva',
+    shortName: 'Dir. Defensiva',
+    weight: '30% a 33% da prova (8–10 questões)',
+    priority: 'ALTA',
+    color: 'emerald',
+    description: 'Como evitar acidentes, condições adversas (chuva, aquaplanagem, neblina), distâncias e postura segura.',
+  },
+  {
+    id: 'sinalizacao',
+    name: 'Sinalização de Trânsito',
+    shortName: 'Sinalização',
+    weight: '20% a 25% da prova (6–8 questões)',
+    priority: 'ALTA',
+    color: 'amber',
+    description: 'Placas de regulamentação, advertência, faixas no chão, semáforos e apitos (silvos) do agente.',
+  },
+  {
+    id: 'socorros',
+    name: 'Primeiros Socorros',
+    shortName: 'Prim. Socorros',
+    weight: '~10% da prova (3 questões)',
+    priority: 'MÉDIA',
+    color: 'rose',
+    description: 'Sinalização do acidente, telefones de emergência e principalmente O QUE NÃO FAZER com a vítima.',
+  },
+  {
+    id: 'meio_ambiente',
+    name: 'Meio Ambiente e Cidadania',
+    shortName: 'Meio Ambiente',
+    weight: '7% a 10% da prova (2–3 questões)',
+    priority: 'MÉDIA',
+    color: 'teal',
+    description: 'Poluição do ar e sonora, descarte de resíduos, respeito a pedestres, ciclistas e convívio social.',
+  },
+  {
+    id: 'mecanica',
+    name: 'Mecânica Básica',
+    shortName: 'Mecânica',
+    weight: '~7% da prova (2 questões)',
+    priority: 'COMPLEMENTAR',
+    color: 'slate',
+    description: 'Manutenção preventiva, painel de instrumentos, freios, pneus (TWI), óleo, radiador e bateria.',
+  },
+]
+
+export const STUDY_MODULES = [
+  {
+    id: 'mod-cnh-pontos',
+    categoryId: 'legislacao',
+    title: 'Validade da CNH e Sistema de Pontos (40 / 30 / 20)',
+    tag: 'Cai em quase toda prova',
+    summary: 'As regras atuais do CTB sobre renovação por idade e limites de suspensão da carteira em 12 meses.',
+    sections: [
+      {
+        heading: '1. Validade da CNH por Idade (Art. 147 CTB)',
+        type: 'table',
+        headers: ['Faixa Etária', 'Validade da CNH'],
+        rows: [
+          ['Até 49 anos', '10 anos'],
+          ['De 50 a 69 anos', '5 anos'],
+          ['70 anos ou mais', '3 anos'],
+        ],
+      },
+      {
+        heading: '2. Limite de Pontos para Suspensão (em 12 meses)',
+        type: 'table',
+        headers: ['Infrações Gravíssimas em 12 meses', 'Limite de Pontos'],
+        rows: [
+          ['Nenhuma (0 gravíssimas)', '40 pontos'],
+          ['Apenas 1 gravíssima', '30 pontos'],
+          ['2 ou mais gravíssimas', '20 pontos'],
+          ['Motorista Profissional (EAR)', '40 pontos SEMPRE (reciclagem preventiva aos 30 pts)'],
+        ],
+      },
+      {
+        heading: '3. Pontuação por Gravidade da Infração',
+        type: 'bullets',
+        items: [
+          'Leve: 3 pontos',
+          'Média: 4 pontos',
+          'Grave: 5 pontos',
+          'Gravíssima: 7 pontos (pode ter fator multiplicador na multa, mas os pontos continuam 7!)',
+        ],
+      },
+    ],
+    mnemonic: 'Decore os cortes de idade 50 e 70 → 10 / 5 / 3 anos. Para pontos: 0 gravíssima = 40; 1 = 30; 2+ = 20.',
+    trap: 'O médico examinador PODE reduzir o prazo de validade da CNH se notar alguma condição física/mental. E a contagem de pontos é sempre nos últimos 12 meses (não ano civil).',
+  },
+  {
+    id: 'mod-velocidades',
+    categoryId: 'legislacao',
+    title: 'Velocidades Máximas Sem Sinalização (Art. 61 CTB)',
+    tag: 'Campeão de questões',
+    summary: 'Quando NÃO há placa de velocidade (R-19), vale o limite padrão definido pelo tipo de via.',
+    sections: [
+      {
+        heading: 'Vias Urbanas (Dentro da cidade)',
+        type: 'table',
+        headers: ['Tipo de Via Urbana', 'O que é', 'Velocidade Máxima'],
+        rows: [
+          ['Trânsito Rápido', 'Sem semáforo, sem cruzamento em nível (ex: marginais)', '80 km/h'],
+          ['Arterial', 'Avenidas principais com semáforos que ligam bairros', '60 km/h'],
+          ['Coletora', 'Ruas que coletam e distribuem o trânsito', '40 km/h'],
+          ['Local', 'Ruas de bairro, acesso local, sem semáforo', '30 km/h'],
+        ],
+      },
+      {
+        heading: 'Vias Rurais (Fora da cidade)',
+        type: 'table',
+        headers: ['Tipo de Via Rural', 'Carros, Motos e Camionetas', 'Demais Veículos (ônibus/caminhão)'],
+        rows: [
+          ['Rodovia Pista Dupla (com canteiro/barreira)', '110 km/h', '90 km/h'],
+          ['Rodovia Pista Simples (sem separação física)', '100 km/h', '90 km/h'],
+          ['Estrada (terra / não pavimentada)', '60 km/h (todos)', '60 km/h (todos)'],
+        ],
+      },
+    ],
+    mnemonic: 'Urbanas = "TACL" → 80 - 60 - 40 - 30. Velocidade MÍNIMA permitida = nunca abaixo da METADE da máxima da via!',
+    trap: 'Se houver placa R-19 na via, a placa SEMPRE prevalece sobre essa tabela. E "Estrada" no CTB significa via rural NÃO pavimentada (de terra), não rodovia asfaltada!',
+  },
+  {
+    id: 'mod-cadeirinha-farol',
+    categoryId: 'legislacao',
+    title: 'Cadeirinha (1,45m), Farol Baixo e Preferência',
+    tag: 'Regras atuais',
+    summary: 'As atualizações recentes mais cobradas: transporte de crianças, farol aceso de dia e preferência em cruzamentos.',
+    sections: [
+      {
+        heading: 'Lei da Cadeirinha (Infração Gravíssima — 7 pts)',
+        type: 'bullets',
+        items: [
+          'Crianças com MENOS de 10 anos que NÃO atingiram 1,45 m de altura devem ir no banco traseiro com dispositivo adequado.',
+          'Bebê conforto (de costas): até 1 ano (ou até 13 kg).',
+          'Cadeirinha (de frente): de 1 a 4 anos (9 a 18 kg).',
+          'Assento de elevação (Booster): de 4 a 7,5 anos (ou até atingir 1,45 m).',
+          'A partir de 7,5 anos até 10 anos (ou ≥ 1,45 m): banco traseiro com cinto do veículo.',
+        ],
+      },
+      {
+        heading: 'Farol Baixo Durante o Dia (Infração Média — 4 pts)',
+        type: 'bullets',
+        items: [
+          'OBRIGATÓRIO em rodovias de PISTA SIMPLES fora da área urbana (exceto carros com luz diurna DRL de fábrica).',
+          'OBRIGATÓRIO em TÚNEIS e sob chuva, neblina ou cerração (em qualquer via).',
+          'OPCIONAL de dia em rodovias de PISTA DUPLA com tempo bom.',
+          'MOTOCICLETAS: farol baixo obrigatório dia e noite em QUALQUER via!',
+        ],
+      },
+      {
+        heading: 'Preferência em Cruzamentos SEM Sinalização',
+        type: 'bullets',
+        items: [
+          '1º Rodovia: quem já está trafegando pela rodovia.',
+          '2º Rotatória: quem já está circulando dentro da rotatória.',
+          '3º Cruzamento comum: quem vem pela DIREITA do condutor.',
+        ],
+      },
+    ],
+    mnemonic: 'Cadeirinha: o número mágico é 1,45 m. Farol de dia: Pista SIMPLES = SIM; Pista DUPLA = dispensa (se tempo bom). Cruzamento: Rodovia → Rotatória → Direita.',
+    trap: 'Se a criança tem 8 anos mas JÁ mede 1,45 m, ela está dispensada do booster e usa o cinto normal no banco traseiro!',
+  },
+  {
+    id: 'mod-direcao-defensiva',
+    categoryId: 'direcao',
+    title: 'Condições Adversas, Aquaplanagem e Distâncias',
+    tag: '30% da prova',
+    summary: 'O coração da Direção Defensiva: os 5 elementos, como agir na chuva/aquaplanagem e a regra dos 2 segundos.',
+    sections: [
+      {
+        heading: 'Os 5 Elementos da Direção Defensiva',
+        type: 'bullets',
+        items: [
+          'Conhecimento: saber as leis, o veículo e os perigos.',
+          'Atenção: estar focado na via, retrovisores e ambiente (evitar celular e distrações).',
+          'Previsão: antecipar erros dos outros motoristas e pedestres.',
+          'Decisão: escolher a manobra mais segura rapidamente.',
+          'Habilidade: executar corretamente a manobra escolhida.',
+        ],
+      },
+      {
+        heading: 'Aquaplanagem (Hidroplanagem) — Clássica de Prova!',
+        type: 'bullets',
+        items: [
+          'O que é: camada de água entre o pneu e o asfalto faz o carro perder totalmente o atrito.',
+          'O QUE FAZER: Tirar o pé do acelerador, segurar firme o volante em linha reta e NÃO FREAR bruscamente até recuperar a aderência.',
+          'Causas: excesso de velocidade na chuva, pneus carecas/mal calibrados e acúmulo de água.',
+        ],
+      },
+      {
+        heading: 'Distância de Seguimento e Visibilidade',
+        type: 'bullets',
+        items: [
+          'Distância de seguimento: distância segura do carro da frente. Use a regra dos 2 segundos (em chuva/noite, dobre para 4 segundos).',
+          'Neblina ou chuva forte: use FAROL BAIXO (nunca farol alto, pois a luz reflete na neblina e cega você!).',
+          'Ofuscamento à noite (carro vindo com farol alto): desvie o olhar para a faixa branca da borda DIREITA da pista.',
+        ],
+      },
+    ],
+    mnemonic: 'Na aquaplanagem: NÃO pisa no freio, tira o pé do acelerador e segura firme o volante. Na neblina: sempre FAROL BAIXO.',
+    trap: 'Muitas questões perguntam se deve ligar o pisca-alerta dirigindo na neblina. ERRADO! Pisca-alerta só com o carro IMOBILIZADO ou em emergência.',
+  },
+  {
+    id: 'mod-sinalizacao-hierarquia',
+    categoryId: 'sinalizacao',
+    title: 'Hierarquia da Sinalização, Faixas e Apitos do Agente',
+    tag: 'Essencial',
+    summary: 'Quem manda mais no trânsito, significado das faixas amarelas/brancas no chão e os 3 silvos do agente.',
+    sections: [
+      {
+        heading: 'Ordem de Prevalência (Quem manda mais?)',
+        type: 'bullets',
+        items: [
+          '1º Ordens do Agente de Trânsito (sempre prevalecem sobre tudo!).',
+          '2º Indicações do Semáforo (prevalecem sobre placas e regras gerais).',
+          '3º Demais sinais (placas e marcas no chão).',
+          '4º Regras gerais de circulação do CTB.',
+        ],
+      },
+      {
+        heading: 'Sinais Sonoros (Silvos do Agente)',
+        type: 'table',
+        headers: ['Sinal Sonoro', 'Significado'],
+        rows: [
+          ['1 silvo breve (curto)', 'SIGA'],
+          ['2 silvos breves (curtos)', 'PARE'],
+          ['1 silvo longo', 'DIMINUA A MARCHA'],
+        ],
+      },
+      {
+        heading: 'Cores das Faixas no Chão (Sinalização Horizontal)',
+        type: 'bullets',
+        items: [
+          'AMARELA: separa fluxos de sentidos OPOSTOS (mão dupla). Contínua = proibido ultrapassar. Tracejada (seccionada) = permitido ultrapassar.',
+          'BRANCA: separa fluxos do MESMO sentido (mão única), faixas de pedestres e estacionamento.',
+          'Linha dupla (uma contínua + uma tracejada): só pode ultrapassar quem estiver do lado da linha TRACEJADA.',
+        ],
+      },
+    ],
+    mnemonic: 'Silvos: 1 breve = SIGA (1 palavra); 2 breves = PA-RE (2 sílabas); 1 longo = DIMINUUUUA a marcha!',
+    trap: 'Se o semáforo estiver VERDE mas o agente mandar PARAR, você DEVE parar. O agente sempre está no topo da hierarquia.',
+  },
+  {
+    id: 'mod-primeiros-socorros',
+    categoryId: 'socorros',
+    title: 'Primeiros Socorros: O que Fazer e o que NUNCA Fazer',
+    tag: 'Pontos fáceis',
+    summary: 'Na prova do DETRAN, primeiros socorros foca em proteger o local, chamar ajuda e não agravar lesões.',
+    sections: [
+      {
+        heading: 'Ordem Correta de Ação em um Acidente',
+        type: 'bullets',
+        items: [
+          '1. Manter a calma e garantir sua própria segurança.',
+          '2. Sinalizar o local (triângulo + pisca-alerta) para evitar novos acidentes.',
+          '3. Acionar o socorro especializado: SAMU (192), Bombeiros (193), Polícia Militar (190), PRF (191).',
+          '4. Prestar apoio básico sem fazer procedimentos invasivos.',
+        ],
+      },
+      {
+        heading: 'O que NUNCA fazer (Regra de Ouro da Prova)',
+        type: 'bullets',
+        items: [
+          'NUNCA retirar o capacete de motociclista acidentado (risco de lesão grave na coluna cervical).',
+          'NUNCA dar água, comida ou remédios à vítima.',
+          'NUNCA movimentar a vítima (exceto risco iminente de incêndio/explosão).',
+          'NUNCA fazer torniquete ou retirar objetos cravados no corpo.',
+          'Em hemorragia externa: faça compressão direta no local com pano limpo/gaze.',
+        ],
+      },
+      {
+        heading: 'Distância do Triângulo de Sinalização',
+        type: 'bullets',
+        items: [
+          'Regra prática: 1 passo longo por km/h da velocidade da via (ex: via de 60 km/h = 60 passos).',
+          'À noite, com chuva ou neblina: DOBRE a distância (ex: 120 passos).',
+          'Mínimo absoluto previsto no CTB: 30 metros da traseira do veículo.',
+        ],
+      },
+    ],
+    mnemonic: 'SAMU = 192 (S-A-M-U tem 4 letras → 192), Bombeiros = 193 (fogo/resgate). Na dúvida, escolha a alternativa que NÃO mexe na vítima e chama socorro.',
+    trap: 'A prova adora colocar "retirar o capacete para a vítima respirar melhor" ou "oferecer água com açúcar". Ambas são SEMPRE ERRADAS!',
+  },
+  {
+    id: 'mod-meio-ambiente',
+    categoryId: 'meio_ambiente',
+    title: 'Meio Ambiente, Poluição e Cidadania no Trânsito',
+    tag: 'Rápido de dominar',
+    summary: 'Gases poluentes, catalisador, poluição sonora e convivência respeitosa com pedestres e ciclistas.',
+    sections: [
+      {
+        heading: 'Poluição Veicular e Manutenção',
+        type: 'bullets',
+        items: [
+          'Catalisador: peça do escapamento que converte gases tóxicos (como Monóxido de Carbono - CO) em gases menos nocivos.',
+          'Manutenção em dia (filtro de ar, velas, regulagem do motor e calibragem dos pneus) reduz consumo e poluição.',
+          'Poluição sonora: causada por escapamento adulterado, som alto e uso indevido da buzina (só use em toques breves para advertência).',
+          'Jogar lixo pela janela do carro é infração MÉDIA (4 pontos) e prejudica o meio ambiente e bueiros.',
+        ],
+      },
+      {
+        heading: 'Cidadania e Grupos Vulneráveis',
+        type: 'bullets',
+        items: [
+          'Veículos maiores são SEMPRE responsáveis pela segurança dos menores; todos são responsáveis pelos pedestres.',
+          'Ao ultrapassar ou passar por ciclistas, guarde a distância lateral mínima de 1,50 metro (infração gravíssima não respeitar ao ultrapassar!).',
+          'Pedestre que já iniciou a travessia na faixa tem prioridade absoluta, mesmo que o sinal abra para os carros.',
+        ],
+      },
+    ],
+    mnemonic: 'Ciclista = 1,50 m de distância. Catalisador = reduz gases tóxicos. Maior protege o menor.',
+    trap: 'Usar a buzina entre 22h e 6h ou perto de hospitais/escolas é infração LEVE (mesmo em toque breve).',
+  },
+  {
+    id: 'mod-mecanica',
+    categoryId: 'mecanica',
+    title: 'Mecânica Básica e Manutenção Preventiva',
+    tag: '2 questões diretas',
+    summary: 'Sistemas essenciais do veículo, luzes do painel e cuidados básicos que sempre caem na prova.',
+    sections: [
+      {
+        heading: 'Principais Sistemas do Veículo',
+        type: 'bullets',
+        items: [
+          'Sistema de Arrefecimento (Radiador): controla a temperatura do motor para evitar superaquecimento.',
+          'Sistema de Lubrificação (Óleo): reduz o atrito e o desgaste entre as peças internas do motor.',
+          'Sistema Elétrico: Bateria armazena energia; Alternador recarrega a bateria com o motor ligado.',
+          'Freios ABS: evitam o travamento das rodas em freadas bruscas, mantendo o controle da direção.',
+          'Suspensão (molas e amortecedores): absorve impactos e mantém os pneus em contato com o solo.',
+        ],
+      },
+      {
+        heading: 'Pneus e Painel de Instrumentos',
+        type: 'bullets',
+        items: [
+          'Profundidade mínima dos sulcos do pneu (marca TWI): 1,6 mm. Abaixo disso é pneu "careca" (infração grave + risco de aquaplanagem).',
+          'Calibragem dos pneus: deve ser feita semanalmente com os pneus FRIOS (incluindo o estepe).',
+          'Luzes VERMELHAS no painel (óleo, temperatura, bateria, freio): indicam alerta grave — pare o veículo em local seguro assim que possível!',
+        ],
+      },
+    ],
+    mnemonic: 'TWI = 1,6 mm (pneu careca). Alternador = carrega a bateria. Arrefecimento = esfria o motor.',
+    trap: 'Nunca abra a tampa do radiador com o motor QUENTE (risco de queimaduras graves pelo vapor sob pressão).',
+  },
+]
+
+export const SEVEN_DAY_PLAN = [
+  {
+    day: 'Dia 1',
+    focus: 'Legislação: CNH, Pontos e Velocidades',
+    desc: 'Domine validade (10/5/3), pontos (40/30/20) e velocidades (80/60/40/30).',
+    categoryId: 'legislacao',
+  },
+  {
+    day: 'Dia 2',
+    focus: 'Legislação: Infrações, Cadeirinha e Farol',
+    desc: 'Aprenda as regras atuais de retenção infantil (1,45m), farol baixo e preferências.',
+    categoryId: 'legislacao',
+  },
+  {
+    day: 'Dia 3',
+    focus: 'Direção Defensiva Completa',
+    desc: 'Condições adversas, aquaplanagem, regra dos 2 segundos e postura segura.',
+    categoryId: 'direcao',
+  },
+  {
+    day: 'Dia 4',
+    focus: 'Placas de Trânsito + Silvos e Faixas',
+    desc: 'Use os Flashcards de placas até acertar 100% das regulamentações e advertências.',
+    categoryId: 'sinalizacao',
+  },
+  {
+    day: 'Dia 5',
+    focus: 'Primeiros Socorros, Meio Ambiente e Mecânica',
+    desc: 'Garanta os ~7 pontos fáceis dessas três matérias sem cair em pegadinhas.',
+    categoryId: 'socorros',
+  },
+  {
+    day: 'Dia 6',
+    focus: '2 Simulados Oficiais + Revisão de Erros',
+    desc: 'Faça o simulado de 30 questões cronometrado e estude só o que errar.',
+    categoryId: null,
+  },
+  {
+    day: 'Dia 7',
+    focus: 'Simulado Final e Revisão Leve de Macetes',
+    desc: 'Faça um simulado de aquecimento buscando 25+ acertos e descanse bem!',
+    categoryId: null,
+  },
+]

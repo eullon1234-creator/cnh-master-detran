@@ -1,0 +1,16 @@
+{
+  "name": "CNH Master — Simulado e Estudo DETRAN",
+  "short_name": "CNH Master",
+  "description": "Aplicativo completo de estudo e simulado oficial da prova teórica do DETRAN (30 questões, 60 min).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
